@@ -1,0 +1,22 @@
+# Ambucare FastAPI Backend Dependencies
+python-dotenv
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+sqlalchemy[asyncio]
+asyncpg
+alembic
+psycopg2-binary
+geoalchemy2
+redis
+celery
+httpx
+python-jose[cryptography]
+passlib[bcrypt]
+python-multipart
+cryptography
+ruff
+mypy
+pytest
+pytest-asyncio

@@ -1,0 +1,67 @@
+
+# ==========================================
+# Ambucare Monorepo Git Ignore Rules
+# ==========================================
+
+# Node & Frontend Build Outputs
+node_modules/
+.next/
+dist/
+out/
+build/
+*.tsbuildinfo
+.nx/cache/
+.turbo/
+
+# Python & FastAPI Backend
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.eggs/
+
+# Environment Variables & Secrets (NEVER COMMIT)
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+*.pem
+*.key
+*.cert
+
+# Operating System & IDE Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# Docker & Local Data Mounts
+postgres_data/
+redis_data/
+*.log
+logs/
+
+# Database & Migration Local Files
+*.sqlite
+*.sqlite3
