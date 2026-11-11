@@ -1,0 +1,246 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================
+   AMBUCARE KENYA — Global Design System
+   ===================================================== */
+
+@layer base {
+  :root {
+    --font-jakarta: 'Plus Jakarta Sans', sans-serif;
+
+    /* Brand Tokens */
+    --color-primary: #0D5C75;
+    --color-primary-dark: #0A4A5C;
+    --color-secondary: #0F766E;
+    --color-accent: #F59E0B;
+    --color-accent-dark: #D97706;
+    --color-bg: #F8FAFC;
+    --color-text: #0F172A;
+
+    /* Glass Effect */
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.15);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-jakarta), sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.2;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  /* ---- Glassmorphism ---- */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+  }
+
+  /* ---- Premium Card ---- */
+  .card-premium {
+    @apply bg-white rounded-2xl border border-slate-100 transition-all duration-300;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .card-premium:hover {
+    box-shadow: 0 12px 40px rgba(13,92,117,0.14), 0 4px 12px rgba(0,0,0,0.08);
+    transform: translateY(-3px);
+  }
+
+  /* ---- Button Variants ---- */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 font-bold rounded-xl px-7 py-3.5 transition-all duration-200;
+    background: linear-gradient(135deg, #F59E0B, #D97706);
+    color: #0F172A;
+    box-shadow: 0 6px 20px rgba(245,158,11,0.35);
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px rgba(245,158,11,0.45);
+  }
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 font-semibold rounded-xl px-7 py-3.5 transition-all duration-200 border;
+    border-color: rgba(255,255,255,0.4);
+    color: white;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(8px);
+  }
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.18);
+    border-color: rgba(255,255,255,0.6);
+  }
+
+  .btn-teal {
+    @apply inline-flex items-center justify-center gap-2 font-bold rounded-xl px-7 py-3.5 transition-all duration-200;
+    background: linear-gradient(135deg, #0D5C75, #0F766E);
+    color: white;
+    box-shadow: 0 6px 20px rgba(13,92,117,0.3);
+  }
+  .btn-teal:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px rgba(13,92,117,0.4);
+  }
+
+  /* ---- Section Containers ---- */
+  .section-container {
+    @apply max-w-6xl mx-auto px-6 md:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  /* ---- Tag/Badge ---- */
+  .tag-teal {
+    @apply inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full;
+    background: rgba(15,118,110,0.12);
+    color: #0F766E;
+    border: 1px solid rgba(15,118,110,0.2);
+  }
+
+  .tag-amber {
+    @apply inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full;
+    background: rgba(245,158,11,0.12);
+    color: #B45309;
+    border: 1px solid rgba(245,158,11,0.2);
+  }
+
+  /* ---- Section Headline ---- */
+  .section-headline {
+    @apply text-3xl md:text-4xl font-extrabold text-[#0D5C75] leading-tight;
+  }
+
+  .section-subtext {
+    @apply text-slate-500 text-lg leading-relaxed;
+  }
+
+  /* ---- Gradient Text ---- */
+  .gradient-text {
+    background: linear-gradient(135deg, #0D5C75 0%, #0F766E 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ---- Icon Bubble ---- */
+  .icon-bubble-teal {
+    @apply w-12 h-12 rounded-xl flex items-center justify-center;
+    background: linear-gradient(135deg, rgba(13,92,117,0.1), rgba(15,118,110,0.15));
+    color: #0F766E;
+  }
+
+  .icon-bubble-amber {
+    @apply w-12 h-12 rounded-xl flex items-center justify-center;
+    background: rgba(245,158,11,0.1);
+    color: #B45309;
+  }
+
+  /* ---- Status Badges ---- */
+  .badge-pending {
+    @apply text-xs font-semibold px-2.5 py-1 rounded-full;
+    background: #FEF3C7;
+    color: #92400E;
+  }
+  .badge-enroute {
+    @apply text-xs font-semibold px-2.5 py-1 rounded-full;
+    background: #DBEAFE;
+    color: #1D4ED8;
+  }
+  .badge-consultation {
+    @apply text-xs font-semibold px-2.5 py-1 rounded-full;
+    background: #EDE9FE;
+    color: #7C3AED;
+  }
+  .badge-completed {
+    @apply text-xs font-semibold px-2.5 py-1 rounded-full;
+    background: #D1FAE5;
+    color: #065F46;
+  }
+
+  /* ---- Input Fields ---- */
+  .form-input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-800 placeholder:text-slate-400 transition-all duration-200;
+    outline: none;
+  }
+  .form-input:focus {
+    border-color: #0D5C75;
+    box-shadow: 0 0 0 3px rgba(13,92,117,0.1);
+  }
+
+  /* ---- Divider ---- */
+  .divider-gradient {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #CBD5E1, transparent);
+  }
+}
+
+@layer utilities {
+  /* ---- Animation Delays ---- */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+  .delay-600 { animation-delay: 600ms; }
+  .delay-700 { animation-delay: 700ms; }
+
+  /* ---- Opacity initial state for animations ---- */
+  .opacity-0-anim {
+    opacity: 0;
+  }
+
+  /* ---- Custom Scrollbar ---- */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: #F1F5F9;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #0D5C75;
+    border-radius: 100px;
+  }
+
+  /* ---- Noise texture overlay ---- */
+  .noise-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* ---- Hero grid pattern ---- */
+  .hero-grid-pattern {
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
