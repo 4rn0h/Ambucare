@@ -6,7 +6,7 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
       {/* Navigation Header */}
-      <header className="flex justify-between items-center px-8 py-4 bg-white border-b border-slate-200">
+      {/*<header className="flex justify-between items-center px-8 py-4 bg-white border-b border-slate-200">
         <Link href="/" className="text-2xl font-bold text-[#0D5C75]">Ambucare Kenya</Link>
         <nav className="hidden md:flex gap-6 font-medium text-slate-600">
           <Link href="/about" className="text-[#0D5C75] font-semibold">About</Link>
