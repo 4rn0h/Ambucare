@@ -5,19 +5,6 @@ import { Check, Shield, Globe } from 'lucide-react';
 export default function PricingPage() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
-      <header className="flex justify-between items-center px-8 py-4 bg-white border-b border-slate-200">
-        <Link href="/" className="text-2xl font-bold text-[#0D5C75]">Ambucare Kenya</Link>
-        <nav className="hidden md:flex gap-6 font-medium text-slate-600">
-          <Link href="/about" className="hover:text-[#0D5C75]">About</Link>
-          <Link href="/services" className="hover:text-[#0D5C75]">Services</Link>
-          <Link href="/pricing" className="text-[#0D5C75] font-semibold">Pricing</Link>
-          <Link href="/contact" className="hover:text-[#0D5C75]">Contact</Link>
-        </nav>
-        <Link href="/login" className="bg-[#F59E0B] text-white px-5 py-2.5 rounded-lg font-semibold shadow hover:bg-amber-600 transition">
-          Book Now
-        </Link>
-      </header>
-
       <section className="px-8 py-16 max-w-4xl mx-auto text-center">
         <span className="bg-teal-100 text-[#0F766E] text-sm font-semibold px-3 py-1 rounded-full">
           Transparent Care Plans

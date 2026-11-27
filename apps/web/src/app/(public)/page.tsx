@@ -1,13 +1,30 @@
 'use client';
 // src/app/(public)/page.tsx
+import Image from 'next/image';
 import Link from 'next/link';
+import { useEffect, useState, type KeyboardEvent } from 'react';
 import {
   ArrowRight, Shield, Clock, MessageCircle, Star,
-  CheckCircle2, ChevronRight, Users, Calendar, Navigation,
+  CheckCircle2, ChevronLeft, ChevronRight, Users, Calendar, Navigation,
   FileCheck, HeartHandshake, Globe, Smartphone, Zap
 } from 'lucide-react';
 
 // ── Static data ───────────────────────────────────────────────
+const heroSlides = [
+  {
+    image: '/about/about_team.jpg',
+    label: 'A care professional supporting an older adult',
+  },
+  {
+    image: '/services/services2.jpg',
+    label: 'A caregiver helping a patient in a wheelchair',
+  },
+  {
+    image: '/home/home2.jpg',
+    label: 'A family member holding an older adult’s hand',
+  },
+];
+
 const stats = [
   { value: '500+', label: 'Families Served' },
   { value: '24/7', label: 'Dispatch Desk' },
@@ -138,6 +155,48 @@ const colorMap = {
 
 // ── Component ─────────────────────────────────────────────────
 export default function HomePage() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
+
+    updatePreference();
+    mediaQuery.addEventListener('change', updatePreference);
+    return () => mediaQuery.removeEventListener('change', updatePreference);
+  }, []);
+
+  useEffect(() => {
+    if (isHovered || isFocused || prefersReducedMotion) return;
+
+    const interval = window.setInterval(() => {
+      setCurrentSlide((slide) => (slide + 1) % heroSlides.length);
+    }, 6500);
+
+    return () => window.clearInterval(interval);
+  }, [isHovered, isFocused, prefersReducedMotion]);
+
+  const showPreviousSlide = () => {
+    setCurrentSlide((slide) => (slide - 1 + heroSlides.length) % heroSlides.length);
+  };
+
+  const showNextSlide = () => {
+    setCurrentSlide((slide) => (slide + 1) % heroSlides.length);
+  };
+
+  const handleSliderKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      showPreviousSlide();
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      showNextSlide();
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
 
@@ -145,24 +204,49 @@ export default function HomePage() {
           HERO SECTION
       ═══════════════════════════════════════════════════════ */}
       <section
-        className="relative min-h-screen flex flex-col justify-center overflow-hidden"
-        style={{ background: 'linear-gradient(145deg, #0A3D52 0%, #0D5C75 35%, #0F766E 70%, #064E3B 100%)' }}
+        className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-[#0A3D52]"
+        role="region"
+        aria-label="Featured care stories"
+        aria-roledescription="carousel"
+        tabIndex={0}
+        onKeyDown={handleSliderKeyDown}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onFocusCapture={() => setIsFocused(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            setIsFocused(false);
+          }
+        }}
       >
-        {/* Grid pattern overlay */}
-        <div className="absolute inset-0 hero-grid-pattern opacity-100" />
-
-        {/* Glowing orbs */}
-        <div className="absolute top-20 left-10 w-72 h-72 rounded-full opacity-20 blur-3xl"
-          style={{ background: 'radial-gradient(circle, #22D3EE, transparent)' }} />
-        <div className="absolute bottom-20 right-10 w-96 h-96 rounded-full opacity-15 blur-3xl"
-          style={{ background: 'radial-gradient(circle, #F59E0B, transparent)' }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-10 blur-3xl"
-          style={{ background: 'radial-gradient(circle, #0F766E, transparent)' }} />
+        {/* Cross-fading image layers keep slide changes calm and lightweight. */}
+        {heroSlides.map((slide, index) => (
+          <div
+            key={slide.image}
+            className={`absolute inset-0 transition-opacity duration-1000 ${
+              currentSlide === index ? 'opacity-100' : 'opacity-0'
+            }`}
+            aria-hidden="true"
+          >
+            <Image
+              src={slide.image}
+              alt=""
+              fill
+              priority={index === 0}
+              loading={index === 0 ? undefined : 'lazy'}
+              quality={75}
+              sizes="100vw"
+              className="object-cover object-[68%_center] sm:object-[65%_center]"
+            />
+          </div>
+        ))}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent" />
+        <div className="absolute inset-0 bg-black/20" />
 
         <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-8 pt-28 pb-20 md:pt-36 md:pb-28">
           {/* Top badge */}
-          <div className="flex justify-center mb-8">
-            <div className="glass rounded-full px-4 py-2 flex items-center gap-2 text-sm text-teal-100 border border-white/20">
+          <div className="flex justify-start mb-8">
+            <div className="glass w-fit max-w-full rounded-full px-4 py-2 flex items-center gap-2 text-xs sm:text-sm text-white border border-white/20">
               <Zap className="w-3.5 h-3.5 text-[#F59E0B]" />
               East Africa&apos;s Premier Medical Escort &amp; Care Service
               <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B] animate-pulse" />
@@ -170,20 +254,20 @@ export default function HomePage() {
           </div>
 
           {/* Headline */}
-          <div className="text-center mb-8">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-[1.1] tracking-tight mb-6">
+          <div className="text-left mb-8">
+            <h1 className="max-w-4xl text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-[1.1] tracking-tight mb-6 drop-shadow-lg">
               Never Let Your
               <span className="block" style={{ color: '#F59E0B' }}>Loved Ones</span>
               Walk Into a Hospital Alone.
             </h1>
-            <p className="text-lg md:text-xl text-teal-100 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-lg md:text-xl text-white max-w-2xl leading-relaxed drop-shadow-md">
               Professional guardian care, clinical appointment facilitation, and live tracking
               for aging parents in Kenya — bridging the distance for Diaspora families worldwide.
             </p>
           </div>
 
           {/* CTAs */}
-          <div className="flex flex-col sm:flex-row justify-center gap-4 mb-14">
+          <div className="flex flex-col sm:flex-row justify-start gap-4 mb-14">
             <Link
               href="/dashboard/bookings/new"
               id="hero-book-cta"
@@ -202,13 +286,53 @@ export default function HomePage() {
           </div>
 
           {/* Stats Row */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl">
             {stats.map((s) => (
-              <div key={s.label} className="glass rounded-2xl p-4 text-center border border-white/15">
+              <div key={s.label} className="rounded-2xl p-4 text-center border border-white/20 bg-black/30 backdrop-blur-md">
                 <div className="text-2xl md:text-3xl font-extrabold text-white mb-1">{s.value}</div>
-                <div className="text-xs text-teal-200 font-medium">{s.label}</div>
+                <div className="text-xs text-white font-medium">{s.label}</div>
               </div>
             ))}
+          </div>
+
+          <div className="mt-8 flex items-center justify-start gap-3" aria-label="Slide controls">
+            <button
+              type="button"
+              onClick={showPreviousSlide}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-black/30 text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              aria-label="Previous slide"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <div className="flex items-center gap-1" role="group" aria-label="Choose a slide">
+              {heroSlides.map((slide, index) => (
+                <button
+                  key={slide.image}
+                  type="button"
+                  onClick={() => setCurrentSlide(index)}
+                  className="flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  aria-label={`Show slide ${index + 1}: ${slide.label}`}
+                  aria-current={currentSlide === index ? 'true' : undefined}
+                >
+                  <span
+                    className={`h-2.5 rounded-full transition-all duration-300 ${
+                      currentSlide === index ? 'w-7 bg-white' : 'w-2.5 bg-white/60'
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={showNextSlide}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-black/30 text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              aria-label="Next slide"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+            <span className="sr-only" aria-live="polite" aria-atomic="true">
+              Slide {currentSlide + 1} of {heroSlides.length}: {heroSlides[currentSlide].label}
+            </span>
           </div>
         </div>
 

@@ -44,7 +44,7 @@ export default function Footer() {
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <a
-              href="https://wa.me/254700000000"
+              href="https://wa.me/254103355005"
               target="_blank"
               rel="noopener noreferrer"
               id="footer-whatsapp-cta"
@@ -85,11 +85,11 @@ export default function Footer() {
             </p>
             {/* Contact Info */}
             <div className="space-y-3">
-              <a href="tel:+254700000000" className="flex items-center gap-2.5 text-sm text-slate-300 hover:text-white transition-colors group">
+              <a href="tel:+254103355005" className="flex items-center gap-2.5 text-sm text-slate-300 hover:text-white transition-colors group">
                 <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors">
                   <Phone className="w-3.5 h-3.5" />
                 </div>
-                +254 700 000 000
+                +254103355005
               </a>
               <a href="mailto:support@ambucare.co.ke" className="flex items-center gap-2.5 text-sm text-slate-300 hover:text-white transition-colors group">
                 <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors">
@@ -97,12 +97,21 @@ export default function Footer() {
                 </div>
                 support@ambucare.co.ke
               </a>
-              <div className="flex items-center gap-2.5 text-sm text-slate-400">
-                <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
+              <div className="flex items-start gap-2.5 text-sm text-slate-400">
+                <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
                   <MapPin className="w-3.5 h-3.5" />
                 </div>
-                Westlands, Nairobi, Kenya
+                <span>
+                  Caxtone House, Kenyatta Avenue<br />
+                  P.O. Box 79819 00200
+                </span>
               </div>
+              <a href="tel:+254103355005" className="flex items-center gap-2.5 text-sm text-slate-300 hover:text-white transition-colors group">
+                <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors">
+                  <Phone className="w-3.5 h-3.5" />
+                </div>
+                254103355005
+              </a>
             </div>
           </div>
 

@@ -12,6 +12,20 @@ export default function ContactPage() {
           <p className="text-slate-600 mb-2"><strong>Email:</strong> support@ambucare.co.ke</p>
           <p className="text-slate-600 mb-2"><strong>Phone (Kenya):</strong> +254 (0) 700 000000</p>
           <p className="text-slate-600 mb-6"><strong>WhatsApp Support:</strong> Available 24/7 for Diaspora Sponsors</p>
+
+          <h3 className="text-xl font-bold mb-4">Visit Us</h3>
+          <address className="not-italic text-slate-600 space-y-1 mb-6">
+            <p>Caxtone House</p>
+            <p>Kenyatta Avenue</p>
+            <p>P.O. Box 79819 00200</p>
+            <p>
+              <strong>Tel:</strong>{" "}
+              <a href="tel:+254103355005" className="text-[#0D5C75] hover:underline">
+                254103355005
+              </a>
+            </p>
+          </address>
+
           <div className="bg-[#0F766E]/10 p-4 rounded-lg text-[#0F766E] text-sm">
             💡 <strong>Diaspora Tip:</strong> Use WhatsApp for instant response during North American and European business hours.
           </div>
