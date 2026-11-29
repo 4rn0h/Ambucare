@@ -1,4 +1,5 @@
 // apps/web/src/app/(public)/about/page.tsx
+import Image from 'next/image';
 import Link from 'next/link';
 import { ShieldCheck, HeartHandshake, Users, Award, Lock, FileText } from 'lucide-react';
 
@@ -31,6 +32,16 @@ export default function AboutPage() {
           The shrewd modern economy compels families to step out and earn, often leaving aging parents or sick relatives without a consistent escort for critical medical appointments[cite: 2]. Ambucare was built to bridge this gap.
         </p>
       </section>
+
+      <figure className="relative mx-auto h-64 w-[calc(100%-3rem)] max-w-5xl overflow-hidden rounded-3xl shadow-lg md:h-[26rem]">
+        <Image
+          src="/about/about_team.jpg"
+          alt="A care professional supporting an older adult"
+          fill
+          sizes="(max-width: 768px) 100vw, 1024px"
+          className="object-cover"
+        />
+      </figure>
 
       {/* Core Values & Pillars */}
       <section className="px-8 py-12 max-w-6xl mx-auto grid md:grid-cols-3 gap-8">

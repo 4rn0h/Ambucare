@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 export default function ServicesPage() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] py-16 px-6 max-w-6xl mx-auto">
@@ -5,6 +7,16 @@ export default function ServicesPage() {
       <p className="text-center text-slate-600 mb-12 max-w-2xl mx-auto">
         Designed to ensure family productivity and senior health safety across Kenya.
       </p>
+
+      <figure className="relative mb-12 h-64 overflow-hidden rounded-3xl shadow-lg md:h-[26rem]">
+        <Image
+          src="/services/services2.jpg"
+          alt="A caregiver helping a patient in a wheelchair"
+          fill
+          sizes="(max-width: 768px) 100vw, 1152px"
+          className="object-cover"
+        />
+      </figure>
 
       <div className="grid md:grid-cols-2 gap-8">
         <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
