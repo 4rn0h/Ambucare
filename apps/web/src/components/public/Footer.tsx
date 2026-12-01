@@ -54,7 +54,7 @@ export default function Footer() {
               Chat on WhatsApp
             </a>
             <Link
-              href="/dashboard/bookings/new"
+              href="/bookings/new"
               id="footer-book-cta"
               className="btn-primary text-sm"
             >

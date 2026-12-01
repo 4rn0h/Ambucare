@@ -102,7 +102,7 @@ export default function Navbar() {
                 Sign In
               </Link>
               <Link
-                href="/dashboard/bookings/new"
+                href="/bookings/new"
                 className="btn-primary text-sm py-2.5 px-5"
               >
                 Book a Companion
@@ -156,7 +156,7 @@ export default function Navbar() {
                 Sign In
               </Link>
               <Link
-                href="/dashboard/bookings/new"
+                href="/bookings/new"
                 className="btn-primary text-sm py-3 justify-center"
               >
                 Book a Companion

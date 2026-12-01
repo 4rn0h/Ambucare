@@ -269,7 +269,7 @@ export default function HomePage() {
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row justify-start gap-4 mb-14">
             <Link
-              href="/dashboard/bookings/new"
+              href="/bookings/new"
               id="hero-book-cta"
               className="btn-primary text-base py-4 px-8 justify-center"
             >
@@ -387,7 +387,7 @@ export default function HomePage() {
           <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {/* Card 1 */}
             <Link
-              href="/dashboard/bookings/new?type=diaspora"
+              href="/bookings/new?type=diaspora"
               id="selector-diaspora"
               className="card-premium p-8 group cursor-pointer"
             >
@@ -407,7 +407,7 @@ export default function HomePage() {
 
             {/* Card 2 */}
             <Link
-              href="/dashboard/bookings/new?type=local"
+              href="/bookings/new?type=local"
               id="selector-local"
               className="card-premium p-8 group cursor-pointer"
             >
@@ -662,7 +662,7 @@ export default function HomePage() {
               Chat on WhatsApp Now
             </a>
             <Link
-              href="/dashboard/bookings/new"
+              href="/bookings/new"
               id="cta-book-banner"
               className="btn-primary text-base py-4 px-8 justify-center"
             >
